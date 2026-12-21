@@ -66,13 +66,13 @@
   const music = $('#bgMusic'), mBtn = $('#musicBtn');
   if (music && mBtn) {
     let userPaused = false;
-    music.volume = 0.85;
+    music.volume = 1.0;
     const sync = () => {
       const playing = !music.paused;
       mBtn.setAttribute('aria-pressed', String(playing));
       mBtn.setAttribute('aria-label', playing ? 'Mute music' : 'Play music');
     };
-    const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
+    const unlockEvents = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'];
     const removeUnlock = () => unlockEvents.forEach(ev => document.removeEventListener(ev, onUnlock, true));
     const tryPlay = () => {
       if (userPaused) return;
