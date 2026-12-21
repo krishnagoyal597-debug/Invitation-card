@@ -61,4 +61,47 @@
   addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
   lb.addEventListener('pointerdown', e => { lb._x = e.clientX; });
   lb.addEventListener('pointerup', e => { const dx = e.clientX - lb._x; if (Math.abs(dx) > 50 && shown.length > 1) show(cur + (dx < 0 ? 1 : -1)); });
+
+  /* --- Background music (00:20–00:40 clip) --- */
+  const music = $('#bgMusic'), mBtn = $('#musicBtn');
+  if (music && mBtn) {
+    let userPaused = false;
+    music.volume = 0.85;
+    const sync = () => {
+      const playing = !music.paused;
+      mBtn.setAttribute('aria-pressed', String(playing));
+      mBtn.setAttribute('aria-label', playing ? 'Mute music' : 'Play music');
+    };
+    const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
+    const removeUnlock = () => unlockEvents.forEach(ev => document.removeEventListener(ev, onUnlock, true));
+    const tryPlay = () => {
+      if (userPaused) return;
+      const p = music.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => { sync(); removeUnlock(); }).catch(() => sync());
+      } else {
+        sync();
+      }
+    };
+    const onUnlock = e => {
+      if (e.target.closest && e.target.closest('#musicBtn')) return;
+      tryPlay();
+    };
+    music.addEventListener('play', sync);
+    music.addEventListener('pause', sync);
+    mBtn.addEventListener('click', () => {
+      if (music.paused) {
+        userPaused = false;
+        removeUnlock();
+        const p = music.play();
+        if (p && typeof p.then === 'function') p.then(sync).catch(sync);
+      } else {
+        userPaused = true;
+        removeUnlock();
+        music.pause();
+      }
+    });
+    unlockEvents.forEach(ev => document.addEventListener(ev, onUnlock, true));
+    tryPlay();
+  }
 })();

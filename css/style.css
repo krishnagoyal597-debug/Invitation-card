@@ -99,6 +99,16 @@ h2,.big,.t-h,.t-n,.mono b{font-family:'Cinzel Decorative',serif}
 .lb button:active{transform:scale(.92)}@media (hover:hover){.lb button:hover{background:rgba(255,255,255,.12)}}
 .lb-x{top:max(12px,env(safe-area-inset-top));right:12px}.lb-n{top:50%;margin-top:-24px}.prev{left:6px}.next{right:6px}
 
+/* ---------- Music toggle ---------- */
+.music-btn{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(251,245,230,.92);border:1px solid var(--gold);color:var(--olive);box-shadow:0 6px 18px rgba(70,55,20,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .2s var(--ease),background .2s}
+.music-btn:active{transform:scale(.92)}
+@media (hover:hover){.music-btn:hover{background:#fbf5e6}}
+.music-btn svg{width:20px;height:20px}
+.music-btn .ic-on,.music-btn[aria-pressed=true] .ic-off{display:none}
+.music-btn[aria-pressed=true] .ic-on{display:block}
+.music-btn[aria-pressed=true]::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(178,139,77,.55);animation:mpulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes mpulse{0%{transform:scale(.95);opacity:.8}100%{transform:scale(1.32);opacity:0}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
   .art,[data-r],.w,.more-in>*,.drop{opacity:1!important;transform:none!important;filter:none!important}.petals,.spark{display:none}
