@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Silver Jubilee · Deepak &amp; Poonam Goyal · 30 December 2026</title>
+  <meta name="claude:search"
+    content="Mobile invitation to the 25th wedding anniversary (Silver Jubilee) of Deepak and Poonam Goyal on 30 December 2026 at Hotel RB Palace, Dholpur. Tap a rolled scroll to unroll it under falling rose petals, then swipe a memories gallery. Cream paper, olive ink, gold and silver, Indian floral artwork.">
+  <meta name="theme-color" content="#626044">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+Devanagari:wght@600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5">
+</head>
+
+<body>
+  <main>
+
+    <!-- 1 · SHRI GANESH -->
+    <section class="card ganesh" aria-label="Shri Ganesh">
+      <img class="cover" src="assets/ganesh.webp" alt="Lord Ganesh seated on a lotus, with peacocks and palace domes"
+        width="900" height="1600">
+      <p class="om" id="om"></p>
+      <p class="shloka" id="shloka" lang="sa"></p>
+    </section>
+
+    <!-- 2 · SILVER JUBILEE SCROLL -->
+    <section class="card scrollcard" id="invite" aria-label="The invitation">
+      <div class="frame"></div>
+      <img class="art tl" src="assets/floral-top-left.webp" alt="" width="660" height="431">
+      <img class="art br" src="assets/floral-bottom-right.webp" alt="" width="680" height="715">
+      <button class="scroll" id="scrollBtn" type="button" aria-expanded="false" aria-controls="inviteText">
+        <img class="rod" src="assets/rod-top.webp" alt="" width="760" height="63">
+        <span class="paper">
+          <span class="mono" aria-label="D P"><b>D</b><i class="dia"></i><b>P</b></span>
+          <span class="more" id="inviteText"><span class="more-in">
+              <span class="t-s" style="--i:0">With great joy and gratitude</span>
+              <span class="t-i" style="--i:1">We warmly invite you to celebrate</span>
+              <span class="t-h" style="--i:2"><small>THE</small>SILVER<br>JUBILEE</span>
+              <span class="t-i sm" style="--i:3">25 years of love, togetherness<br>&amp; beautiful memories</span>
+              <span class="t-s" style="--i:4">Celebrating</span>
+              <span class="t-n" style="--i:5">DEEPAK GOYAL<em>&amp;</em>POONAM GOYAL</span>
+              <span class="t-i sm" style="--i:8">Your presence will make this<br>celebration even more special.</span>
+            </span></span>
+        </span>
+        <img class="rod" src="assets/rod-bottom.webp" alt="" width="760" height="70">
+        <span class="hint">Tap the scroll to open</span>
+      </button>
+      <div class="petals" id="petals" aria-hidden="true"></div>
+    </section>
+
+    <!-- 3 · 25 YEARS OF MEMORIES -->
+    <section class="card memories" aria-label="25 years of memories">
+      <div class="frame"></div>
+      <img class="art tr" src="assets/floral-top-right.webp" alt="" width="600" height="397">
+      <h2 data-r><small>A journey in moments</small>25 YEARS<br>OF MEMORIES</h2>
+      <div class="gal" id="gal" tabindex="0" aria-label="Photo gallery, swipe sideways"></div>
+      <p class="swipe" data-r style="--d:.5s">Swipe sideways · tap a photo to enlarge</p>
+      <img class="art lotus" src="assets/lotus.webp" alt="" width="900" height="239">
+    </section>
+
+    <!-- 4 · THE CELEBRATION -->
+    <section class="card party" aria-label="The celebration">
+      <div class="frame silver"></div>
+      <img class="art vine" src="assets/vine-left.webp" alt="" width="300" height="1147">
+      <div class="drop"><img src="assets/bells.webp" alt="" width="360" height="739"></div>
+      <img class="art br2" src="assets/floral-bottom-right.webp" alt="" width="680" height="715">
+      <div class="body">
+        <p class="big" data-r aria-label="25">25</p>
+        <p class="yrs" data-r style="--d:.15s">YEARS</p>
+        <p class="of" data-r style="--d:.25s">OF LOVE &amp; TOGETHERNESS</p>
+        <i class="orn" data-r style="--d:.35s"></i>
+        <p class="nm" data-r style="--d:.45s">DEEPAK GOYAL<em>&amp;</em>POONAM GOYAL</p>
+        <p class="dt" data-r style="--d:.6s">Wednesday, 30 December 2026<br><span>6:30 PM onwards</span></p>
+        <p class="vn" data-r style="--d:.75s">Hotel RB Palace<br><span>AB Road, Dholpur</span></p>
+        <p class="tel" data-r style="--d:.85s"><a href="tel:9414028069"><span>Ph:</span> 9414028069</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lb-x" id="lbX" type="button" aria-label="Close photo">&times;</button>
+    <button class="lb-n prev" id="lbP" type="button" aria-label="Previous photo">&#8249;</button>
+    <img id="lbImg" alt="">
+    <button class="lb-n next" id="lbN" type="button" aria-label="Next photo">&#8250;</button>
+    <p id="lbCap"></p>
+  </div>
+  <script src="js/main.js?v=4"></script>
+</body>
+
+</html>
